@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Valentine for Bhumika</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin-top: 100px;
+      background: pink;
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 18px;
+      margin: 10px;
+      cursor: pointer;
+    }
+    #noBtn {
+      position: relative;
+    }
+  </style>
+</head>
+<body>
+  <h1>Bhumika, will you be my Valentine on 15th? ❤️</h1>
+  <button id="yesBtn">Yes</button>
+  <button id="noBtn">No</button>
+  <p id="message"></p>
+
+  <script>
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn = document.getElementById("noBtn");
+    const message = document.getElementById("message");
+
+    const messages = [
+      "Are you sure? 🥺",
+      "Think again, Bhumika! 💕",
+      "You’ll make me the happiest person! 🌹",
+      "Come on, say Yes 😍",
+      "No isn’t an option anymore 😉"
+    ];
+    let clickCount = 0;
+
+    yesBtn.addEventListener("click", () => {
+      message.textContent = "Yay! I can’t wait for Valentine’s Day with you ❤️";
+    });
+
+    noBtn.addEventListener("click", () => {
+      if (clickCount < messages.length) {
+        message.textContent = messages[clickCount];
+        clickCount++;
+      } else {
+        // Make the No button jump around
+        const x = Math.floor(Math.random() * 300);
+        const y = Math.floor(Math.random() * 300);
+        noBtn.style.position = "absolute";
+        noBtn.style.left = x + "px";
+        noBtn.style.top = y + "px";
+      }
+    });
+  </script>
+</body>
+</html>
